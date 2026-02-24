@@ -1,32 +1,34 @@
-import os
+from pathlib import Path
 import yaml
-directorio="Pipeline/Projects"
+#Trata los directorios como objetos
+base_dir=Path("Pipeline")
 config={"samples":[]}
-for layout in os.listdir(directorio):
-    layout_path=os.path.join(directorio, layout)
-    if not os.path.isdir(layout_path):
+#iterdir devuelve objetos de tipo path 
+for strategy_dir in base_dir.iterdir():
+    if not strategy_dir.is_dir():
         continue
-    
-    for organism in os.listdir(layout_path):
-        organism_path=os.path.join(layout_path, organism)
-        if not os.path.isdir(organism_path):
+    for fa_dir in strategy_dir.iterdir():
+        if not fa_dir.is_dir():
             continue
-        
-        for bioproject in os.listdir(organism_path):
-            bioproject_path=os.path.join(organism_path, bioproject)
-            if not os.path.isdir(bioproject_path):
+        for organism_dir in fa_dir.iterdir():
+            if not organism_dir.is_dir():
                 continue
-            
-            for run in os.listdir(bioproject_path):
-                run_path=os.path.join(bioproject_path, run)
-                if not os.path.isdir(run_path):
+            for bioproject_dir in organism_dir.iterdir():
+                if not bioproject_dir.is_dir():
                     continue
-                config["samples"].append({
-                    "layout": layout,
-                    "organism": organism,
-                    "bioproject": bioproject,
-                    "run": run,
-                    "path": run_path
-                })
+                for run_dir in bioproject_dir.iterdir():
+                    if not run_dir.is_dir():
+                        continue
+                    config["samples"].append({
+                        "strategy":strategy_dir.name,
+                        "layout":fa_dir.name,
+                        "organism":organism_dir.name,
+                        "bioproject":bioproject_dir.name,
+                        "run":run_dir.name,
+                        "Path":str(run_dir)
+                    })
+Path("config").mkdir(exist_ok=True)
+
 with open("config/samples_config.yaml", "w") as f:
-    yaml.dump(config, f, sort_keys=False, default_flow_style=False)
+    yaml.dump(config, f, sort_keys=False)
+                

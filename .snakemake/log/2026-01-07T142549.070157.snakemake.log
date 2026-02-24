@@ -1,0 +1,24 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 6
+Rules claiming more threads will be scaled down.
+Job stats:
+job         count
+--------  -------
+dir_proy        1
+total           1
+
+Select jobs to execute...
+
+[Wed Jan  7 14:25:49 2026]
+rule dir_proy:
+    input: data/metadata_microglia.tsv, txt/microglia_exosome_control.txt
+    output: txt/project_structure_done.txt
+    jobid: 0
+    reason: Code has changed since last execution
+    resources: tmpdir=/tmp
+
+[Wed Jan  7 14:25:49 2026]
+Finished job 0.
+1 of 1 steps (100%) done
+Complete log: .snakemake/log/2026-01-07T142549.070157.snakemake.log

@@ -1,0 +1,24 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 6
+Rules claiming more threads will be scaled down.
+Job stats:
+job               count
+--------------  -------
+config_samples        1
+total                 1
+
+Select jobs to execute...
+
+[Wed Jan  7 15:43:25 2026]
+rule config_samples:
+    input: Pipeline/Projects
+    output: config/samples_config.yaml
+    jobid: 0
+    reason: Updated input files: Pipeline/Projects
+    resources: tmpdir=/tmp
+
+[Wed Jan  7 15:43:25 2026]
+Finished job 0.
+1 of 1 steps (100%) done
+Complete log: .snakemake/log/2026-01-07T154325.297438.snakemake.log

@@ -1,0 +1,5 @@
+PRJNA	Organism	Group	Treatment	Run	LibraryStrategy	fa	BioProject
+PRJNA1119183	Mus musculus	control	control	SRR29258155	ncRNA-Seq	PAIRED	PRJNA1119183
+PRJNA1119183	Mus musculus	control	control	SRR29258154	ncRNA-Seq	PAIRED	PRJNA1119183
+PRJNA1119183	Mus musculus	condition	OGD-R	SRR29258152	ncRNA-Seq	PAIRED	PRJNA1119183
+PRJNA1119183	Mus musculus	condition	OGD-R	SRR29258153	ncRNA-Seq	PAIRED	PRJNA1119183

@@ -1,0 +1,4 @@
+KeyError in file /home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile, line 16:
+'layout'
+  File "/home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile", line 16, in <module>
+  File "/home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile", line 16, in <listcomp>

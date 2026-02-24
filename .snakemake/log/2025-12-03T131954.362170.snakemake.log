@@ -1,0 +1,6 @@
+Building DAG of jobs...
+MissingInputException in rule all in file /home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile, line 20:
+Missing input files for rule all:
+    affected files:
+        Pipeline/SINGLE/Mus_musculus/PRJNA868206/SRR21002171/raw_data/SRR21002171_1.fastq.gz
+        Pipeline/SINGLE/Mus_musculus/PRJNA868206/SRR21002170/raw_data/SRR21002170_1.fastq.gz
