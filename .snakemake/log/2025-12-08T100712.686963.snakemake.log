@@ -1,0 +1,84 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 7
+Rules claiming more threads will be scaled down.
+Job stats:
+job                count
+---------------  -------
+all                    1
+config_samples         1
+download_single        2
+total                  4
+
+Select jobs to execute...
+
+[Mon Dec  8 10:07:12 2025]
+rule download_single:
+    output: Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002170/raw_data/SRR21002170_1.fastq.gz
+    jobid: 3
+    reason: Missing output files: Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002170/raw_data/SRR21002170_1.fastq.gz
+    wildcards: organism=Mus_musculus, bioproject=PRJNA868206, run=SRR21002170
+    resources: tmpdir=/tmp
+
+
+[Mon Dec  8 10:07:12 2025]
+rule download_single:
+    output: Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002171/raw_data/SRR21002171_1.fastq.gz
+    jobid: 2
+    reason: Missing output files: Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002171/raw_data/SRR21002171_1.fastq.gz
+    wildcards: organism=Mus_musculus, bioproject=PRJNA868206, run=SRR21002171
+    resources: tmpdir=/tmp
+
+
+[Mon Dec  8 10:07:12 2025]
+rule config_samples:
+    input: Pipeline/Projects
+    output: config/samples_config.yaml
+    jobid: 1
+    reason: Updated input files: Pipeline/Projects
+    resources: tmpdir=/tmp
+
+[Mon Dec  8 10:07:13 2025]
+Finished job 1.
+1 of 4 steps (25%) done
+[Mon Dec  8 10:11:56 2025]
+Error in rule download_single:
+    jobid: 2
+    output: Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002171/raw_data/SRR21002171_1.fastq.gz
+    shell:
+        
+        echo "=== Descargando single-end SRR21002171 ==="
+        mkdir -p Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002171/raw_data
+        
+        prefetch SRR21002171 --max-size 100G --progress --output-directory Pipeline/tmp_sra
+        fasterq-dump Pipeline/tmp_sra/SRR21002171.sra \
+            --outdir Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002171/raw_data \
+            --threads 4 --temp /home/lab-biomed/tmp
+        gzip Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002171/raw_data/SRR21002171.fastq
+        mv Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002171/raw_data/SRR21002171.fastq.gz \
+           Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002171/raw_data/SRR21002171_1.fastq.gz
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Mon Dec  8 10:13:57 2025]
+Error in rule download_single:
+    jobid: 3
+    output: Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002170/raw_data/SRR21002170_1.fastq.gz
+    shell:
+        
+        echo "=== Descargando single-end SRR21002170 ==="
+        mkdir -p Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002170/raw_data
+        
+        prefetch SRR21002170 --max-size 100G --progress --output-directory Pipeline/tmp_sra
+        fasterq-dump Pipeline/tmp_sra/SRR21002170.sra \
+            --outdir Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002170/raw_data \
+            --threads 4 --temp /home/lab-biomed/tmp
+        gzip Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002170/raw_data/SRR21002170.fastq
+        mv Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002170/raw_data/SRR21002170.fastq.gz \
+           Pipeline/Projects/SINGLE/Mus_musculus/PRJNA868206/SRR21002170/raw_data/SRR21002170_1.fastq.gz
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2025-12-08T100712.686963.snakemake.log

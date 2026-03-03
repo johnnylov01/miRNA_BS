@@ -1,0 +1,49 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 6
+Rules claiming more threads will be scaled down.
+Job stats:
+job                  count
+-----------------  -------
+clean_srr                1
+control_Microglia        1
+seq_type                 1
+total                    3
+
+Select jobs to execute...
+
+[Thu Feb 19 15:45:32 2026]
+rule clean_srr:
+    input: data/metadata_microglia.tsv
+    output: txt/srrs_clean.txt
+    log: logs/clean_srr.log
+    jobid: 2
+    reason: Updated input files: data/metadata_microglia.tsv
+    resources: tmpdir=/tmp
+
+[Thu Feb 19 15:45:32 2026]
+Finished job 2.
+1 of 3 steps (33%) done
+Select jobs to execute...
+
+[Thu Feb 19 15:45:32 2026]
+rule control_Microglia:
+    input: txt/srrs_clean.txt
+    output: txt/microglia_exosome_control.txt
+    jobid: 1
+    reason: Input files updated by another job: txt/srrs_clean.txt
+    resources: tmpdir=/tmp
+
+Terminating processes on user request, this might take some time.
+[Thu Feb 19 15:46:37 2026]
+Error in rule control_Microglia:
+    jobid: 1
+    input: txt/srrs_clean.txt
+    output: txt/microglia_exosome_control.txt
+
+RuleException:
+CalledProcessError in file /home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile, line 82:
+Command 'set -euo pipefail;  /home/lab-biomed/anaconda3/envs/miRNA/bin/python3.10 /home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/.snakemake/scripts/tmptnu2sagp.control_microglia.py' died with <Signals.SIGINT: 2>.
+  File "/home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile", line 82, in __rule_control_Microglia
+  File "/home/lab-biomed/anaconda3/envs/miRNA/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+Complete log: .snakemake/log/2026-02-19T154531.529657.snakemake.log

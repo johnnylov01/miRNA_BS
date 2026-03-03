@@ -1,0 +1,74 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 2
+Rules claiming more threads will be scaled down.
+Job stats:
+job                count
+---------------  -------
+all                    1
+download_paired       95
+download_single       94
+total                190
+
+Select jobs to execute...
+
+[Tue Nov 18 13:40:25 2025]
+rule download_paired:
+    output: Pipeline/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154/SRR29258154_1.fastq.gz, Pipeline/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154/SRR29258154_2.fastq.gz
+    jobid: 81
+    reason: Missing output files: Pipeline/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154/SRR29258154_1.fastq.gz, Pipeline/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154/SRR29258154_2.fastq.gz
+    wildcards: organism=Mus_musculus, bioproject=PRJNA1119183, run=SRR29258154
+    resources: tmpdir=/tmp
+
+
+[Tue Nov 18 13:40:25 2025]
+rule download_single:
+    output: Pipeline/SINGLE/Mus_musculus/PRJNA868206/SRR29258155/SRR29258155_1.fastq.gz
+    jobid: 194
+    reason: Missing output files: Pipeline/SINGLE/Mus_musculus/PRJNA868206/SRR29258155/SRR29258155_1.fastq.gz
+    wildcards: organism=Mus_musculus, bioproject=PRJNA868206, run=SRR29258155
+    resources: tmpdir=/tmp
+
+Terminating processes on user request, this might take some time.
+[Tue Nov 18 13:40:33 2025]
+Error in rule download_paired:
+    jobid: 81
+    output: Pipeline/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154/SRR29258154_1.fastq.gz, Pipeline/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154/SRR29258154_2.fastq.gz
+    shell:
+        
+        echo "=== Descargando paired-end SRR29258154 ==="
+        mkdir -p Pipeline/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154
+        
+        prefetch SRR29258154 --max-size 100G --progress
+        fasterq-dump SRR29258154/SRR29258154.sra \
+            --outdir Pipeline/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154 \
+            --threads 4 --temp /home/lab-biomed/tmp
+
+        
+        gzip Pipeline/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154/SRR29258154_1.fastq
+        gzip Pipeline/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154/SRR29258154_2.fastq
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Tue Nov 18 13:40:33 2025]
+Error in rule download_single:
+    jobid: 194
+    output: Pipeline/SINGLE/Mus_musculus/PRJNA868206/SRR29258155/SRR29258155_1.fastq.gz
+    shell:
+        
+        echo "=== Descargando single-end SRR29258155 ==="
+        mkdir -p Pipeline/SINGLE/Mus_musculus/PRJNA868206/SRR29258155
+        
+        prefetch SRR29258155 --max-size 100G --progress
+        fasterq-dump SRR29258155/SRR29258155.sra \
+            --outdir Pipeline/SINGLE/Mus_musculus/PRJNA868206/SRR29258155 \
+            --threads 4 --temp /home/lab-biomed/tmp
+
+        
+        gzip Pipeline/SINGLE/Mus_musculus/PRJNA868206/SRR29258155/SRR29258155.fastq
+        mv Pipeline/SINGLE/Mus_musculus/PRJNA868206/SRR29258155/SRR29258155.fastq.gz \
+           Pipeline/SINGLE/Mus_musculus/PRJNA868206/SRR29258155/SRR29258155_1.fastq.gz
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Complete log: .snakemake/log/2025-11-18T134018.277849.snakemake.log

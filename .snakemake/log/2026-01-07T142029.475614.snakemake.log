@@ -1,0 +1,36 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 6
+Rules claiming more threads will be scaled down.
+Job stats:
+job         count
+--------  -------
+dir_proy        1
+total           1
+
+Select jobs to execute...
+
+[Wed Jan  7 14:20:29 2026]
+rule dir_proy:
+    input: data/metadata_microglia.tsv, txt/microglia_exosome_control.txt
+    output: txt/project_structure_done.txt
+    log: logs/dir_proy.log
+    jobid: 0
+    reason: Missing output files: txt/project_structure_done.txt
+    resources: tmpdir=/tmp
+
+[Wed Jan  7 14:20:30 2026]
+Error in rule dir_proy:
+    jobid: 0
+    input: data/metadata_microglia.tsv, txt/microglia_exosome_control.txt
+    output: txt/project_structure_done.txt
+    log: logs/dir_proy.log (check log file(s) for error details)
+
+RuleException:
+CalledProcessError in file /home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile, line 106:
+Command 'set -euo pipefail;  /home/lab-biomed/anaconda3/envs/miRNA/bin/python3.10 /home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/.snakemake/scripts/tmp5no4gow2.runs_projects.py' returned non-zero exit status 1.
+  File "/home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile", line 106, in __rule_dir_proy
+  File "/home/lab-biomed/anaconda3/envs/miRNA/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2026-01-07T142029.475614.snakemake.log

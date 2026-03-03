@@ -1,0 +1,38 @@
+Building DAG of jobs...
+MissingInputException in rule all in file /home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile, line 20:
+Missing input files for rule all:
+    affected files:
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003104/SRR25557959/raw_data/SRR25557959_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1119183/SRR29258155/raw_data/SRR29258155_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1119183/SRR29258155/raw_data/SRR29258155_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558014/raw_data/SRR25558014_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558027/raw_data/SRR25558027_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556553/raw_data/SRR25556553_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556555/raw_data/SRR25556555_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558025/raw_data/SRR25558025_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558013/raw_data/SRR25558013_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558026/raw_data/SRR25558026_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556554/raw_data/SRR25556554_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558015/raw_data/SRR25558015_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556565/raw_data/SRR25556565_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003104/SRR25557957/raw_data/SRR25557957_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558025/raw_data/SRR25558025_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556567/raw_data/SRR25556567_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556565/raw_data/SRR25556565_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556567/raw_data/SRR25556567_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003104/SRR25557958/raw_data/SRR25557958_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154/raw_data/SRR29258154_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558015/raw_data/SRR25558015_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556566/raw_data/SRR25556566_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558014/raw_data/SRR25558014_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1119183/SRR29258154/raw_data/SRR29258154_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558027/raw_data/SRR25558027_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556553/raw_data/SRR25556553_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003104/SRR25557957/raw_data/SRR25557957_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556566/raw_data/SRR25556566_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556554/raw_data/SRR25556554_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558013/raw_data/SRR25558013_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003104/SRR25557959/raw_data/SRR25557959_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003105/SRR25556555/raw_data/SRR25556555_2.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003104/SRR25557958/raw_data/SRR25557958_1.fastq.gz
+        Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558026/raw_data/SRR25558026_2.fastq.gz

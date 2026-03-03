@@ -1,0 +1,3 @@
+NameError in file /home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile, line 430:
+name 'run' is not defined
+  File "/home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Snakefile", line 430, in <module>

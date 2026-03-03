@@ -1,0 +1,147 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 4
+Rules claiming more threads will be scaled down.
+Job stats:
+job                count
+---------------  -------
+all                    1
+download_paired       95
+download_single       95
+total                191
+
+Select jobs to execute...
+
+[Tue Nov 11 15:29:40 2025]
+rule download_single:
+    output: Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25556566/SRR25556566_1.fastq.gz
+    jobid: 150
+    reason: Missing output files: Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25556566/SRR25556566_1.fastq.gz
+    wildcards: organism=Mus_musculus, bioproject=PRJNA1003105, run=SRR25556566
+    resources: tmpdir=/tmp
+
+
+[Tue Nov 11 15:29:40 2025]
+rule download_single:
+    output: Pipeline/SINGLE/Mus_musculus/PRJNA1119183/SRR21002171/SRR21002171_1.fastq.gz
+    jobid: 177
+    reason: Missing output files: Pipeline/SINGLE/Mus_musculus/PRJNA1119183/SRR21002171/SRR21002171_1.fastq.gz
+    wildcards: organism=Mus_musculus, bioproject=PRJNA1119183, run=SRR21002171
+    resources: tmpdir=/tmp
+
+
+[Tue Nov 11 15:29:40 2025]
+rule download_single:
+    output: Pipeline/SINGLE/Mus_musculus/PRJNA1119183/SRR25558027/SRR25558027_1.fastq.gz
+    jobid: 163
+    reason: Missing output files: Pipeline/SINGLE/Mus_musculus/PRJNA1119183/SRR25558027/SRR25558027_1.fastq.gz
+    wildcards: organism=Mus_musculus, bioproject=PRJNA1119183, run=SRR25558027
+    resources: tmpdir=/tmp
+
+
+[Tue Nov 11 15:29:40 2025]
+rule download_single:
+    output: Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25557957/SRR25557957_1.fastq.gz
+    jobid: 149
+    reason: Missing output files: Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25557957/SRR25557957_1.fastq.gz
+    wildcards: organism=Mus_musculus, bioproject=PRJNA1003105, run=SRR25557957
+    resources: tmpdir=/tmp
+
+[Tue Nov 11 15:40:50 2025]
+Finished job 177.
+1 of 191 steps (1%) done
+Select jobs to execute...
+
+[Tue Nov 11 15:40:50 2025]
+rule download_paired:
+    output: Pipeline/PAIRED/Mus_musculus/PRJNA868206/SRR25556555/SRR25556555_1.fastq.gz, Pipeline/PAIRED/Mus_musculus/PRJNA868206/SRR25556555/SRR25556555_2.fastq.gz
+    jobid: 97
+    reason: Missing output files: Pipeline/PAIRED/Mus_musculus/PRJNA868206/SRR25556555/SRR25556555_1.fastq.gz
+    wildcards: organism=Mus_musculus, bioproject=PRJNA868206, run=SRR25556555
+    resources: tmpdir=/tmp
+
+Terminating processes on user request, this might take some time.
+[Tue Nov 11 15:46:17 2025]
+Error in rule download_paired:
+    jobid: 97
+    output: Pipeline/PAIRED/Mus_musculus/PRJNA868206/SRR25556555/SRR25556555_1.fastq.gz, Pipeline/PAIRED/Mus_musculus/PRJNA868206/SRR25556555/SRR25556555_2.fastq.gz
+    shell:
+        
+        echo "=== Descargando paired-end SRR25556555 ==="
+        mkdir -p Pipeline/PAIRED/Mus_musculus/PRJNA868206/SRR25556555
+        
+        prefetch SRR25556555 --max-size 100G --progress
+        fasterq-dump SRR25556555/SRR25556555.sra \
+            --outdir Pipeline/PAIRED/Mus_musculus/PRJNA868206/SRR25556555 \
+            --threads 4 --temp /home/lab-biomed/tmp
+
+        
+        gzip Pipeline/PAIRED/Mus_musculus/PRJNA868206/SRR25556555/SRR25556555_1.fastq
+        gzip Pipeline/PAIRED/Mus_musculus/PRJNA868206/SRR25556555/SRR25556555_2.fastq
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Tue Nov 11 15:46:17 2025]
+[Tue Nov 11 15:46:17 2025]
+Error in rule download_single:
+    jobid: 149
+    output: Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25557957/SRR25557957_1.fastq.gz
+    shell:
+        
+        echo "=== Descargando single-end SRR25557957 ==="
+        mkdir -p Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25557957
+        
+        prefetch SRR25557957 --max-size 100G --progress
+        fasterq-dump SRR25557957/SRR25557957.sra \
+            --outdir Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25557957 \
+            --threads 4 --temp /home/lab-biomed/tmp
+
+        
+        gzip Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25557957/SRR25557957.fastq
+        mv Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25557957/SRR25557957.fastq.gz \
+           Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25557957/SRR25557957_1.fastq.gz
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+[Tue Nov 11 15:46:17 2025]
+Error in rule download_single:
+    jobid: 163
+    output: Pipeline/SINGLE/Mus_musculus/PRJNA1119183/SRR25558027/SRR25558027_1.fastq.gz
+    shell:
+        
+        echo "=== Descargando single-end SRR25558027 ==="
+        mkdir -p Pipeline/SINGLE/Mus_musculus/PRJNA1119183/SRR25558027
+        
+        prefetch SRR25558027 --max-size 100G --progress
+        fasterq-dump SRR25558027/SRR25558027.sra \
+            --outdir Pipeline/SINGLE/Mus_musculus/PRJNA1119183/SRR25558027 \
+            --threads 4 --temp /home/lab-biomed/tmp
+
+        
+        gzip Pipeline/SINGLE/Mus_musculus/PRJNA1119183/SRR25558027/SRR25558027.fastq
+        mv Pipeline/SINGLE/Mus_musculus/PRJNA1119183/SRR25558027/SRR25558027.fastq.gz \
+           Pipeline/SINGLE/Mus_musculus/PRJNA1119183/SRR25558027/SRR25558027_1.fastq.gz
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Error in rule download_single:
+    jobid: 150
+    output: Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25556566/SRR25556566_1.fastq.gz
+    shell:
+        
+        echo "=== Descargando single-end SRR25556566 ==="
+        mkdir -p Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25556566
+        
+        prefetch SRR25556566 --max-size 100G --progress
+        fasterq-dump SRR25556566/SRR25556566.sra \
+            --outdir Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25556566 \
+            --threads 4 --temp /home/lab-biomed/tmp
+
+        
+        gzip Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25556566/SRR25556566.fastq
+        mv Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25556566/SRR25556566.fastq.gz \
+           Pipeline/SINGLE/Mus_musculus/PRJNA1003105/SRR25556566/SRR25556566_1.fastq.gz
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Complete log: .snakemake/log/2025-11-11T152933.179469.snakemake.log

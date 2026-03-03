@@ -1,0 +1,5 @@
+Building DAG of jobs...
+ChildIOException:
+File/directory is a child to another output:
+('/home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Pipeline/Projects', dir_proy)
+('/home/lab-biomed/Repositorios/miRNASeq/miRNA_BS/Pipeline/Projects/PAIRED/Mus_musculus/PRJNA1003103/SRR25558013/raw_data/SRR25558013_1.fastq.gz', download_paired)
