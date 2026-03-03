@@ -1,0 +1,37 @@
+Assuming unrestricted shared filesystem usage.
+host: johnnylov01
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 6
+Rules claiming more threads will be scaled down.
+Job stats:
+job               count
+--------------  -------
+all                   1
+config_samples        1
+total                 2
+
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar  3 15:06:45 2026]
+localrule config_samples:
+    input: Pipeline
+    output: config/samples_config.yaml
+    jobid: 0
+    reason: Forced execution
+    resources: tmpdir=/tmp
+[Tue Mar  3 15:06:46 2026]
+Finished jobid: 0 (Rule: config_samples)
+1 of 2 steps (50%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar  3 15:06:46 2026]
+localrule all:
+    input: config/samples_config.yaml
+    jobid: 1
+    reason: Input files updated by another job: config/samples_config.yaml
+    resources: tmpdir=/tmp
+[Tue Mar  3 15:06:46 2026]
+Finished jobid: 1 (Rule: all)
+2 of 2 steps (100%) done
+Complete log(s): /home/johnnylov/repos/miRNA_BS/.snakemake/log/2026-03-03T150645.744345.snakemake.log

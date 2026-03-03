@@ -1,0 +1,2 @@
+CreateRuleException in file "/home/johnnylov/repos/miRNA_BS/Snakefile", line 414:
+The name trimgal_mirna is already used by another rule

@@ -1,0 +1,6 @@
+Assuming unrestricted shared filesystem usage.
+host: johnnylov01
+Building DAG of jobs...
+WildcardError in rule all in file "/home/johnnylov/repos/miRNA_BS/Snakefile", line 16:
+Wildcards in input files cannot be determined from output files: (rule all, line 18, /home/johnnylov/repos/miRNA_BS/Snakefile)
+'organism'

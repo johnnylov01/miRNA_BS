@@ -16,7 +16,7 @@ NCRNA_SAMPLES = [s for s in SAMPLES if s["strategy"] == "ncRNA-Seq"]
 rule all:
     input:
         "config/samples_config.yaml",
-        "Pipeline/Projects/SINGLE/{organism}/{bioproject}/{run}/raw_data/{run}_1.fastq.gz"
+        # "Pipeline/Projects/SINGLE/{organism}/{bioproject}/{run}/raw_data/{run}_1.fastq.gz"
         # expand(
         #     "Pipeline/Projects/{layout}/{organism}/{bioproject}/{run}/raw_data/{run}_2.fastq.gz",
         #     zip,
@@ -101,19 +101,33 @@ rule config_samples:
         "scripts/create_config.py"
 
 
-rule obtain_file:
+rule obtain_mirnas_file:
     input:
-        "Pipeline/{strategy}/{layout}/{organism}/{bioproject}/{run}"
+        "Pipeline/miRNA-Seq/{layout}/{organism}/{bioproject}/{treatment}/{run}"
     output:
-        directory("Pipeline/{strategy}/{organism}/{bioproject}/{run}/data")    
+        directory("Pipeline/miRNA-Seq/{layout}/{organism}/{bioproject}/{treatment}/{run}/data")   
     shell:
         """
         fasterq-dump {wildcards.run} \
             --split-files \
-            --outdir {output}
+            --outdir {output} \
             --progress
-        qzip {output}/*.fastq
-        """
+        gzip {output}/*.fastq
+        """ 
+
+# rule obtain_file:
+#     input:
+#         "Pipeline/{strategy}/{layout}/{organism}/{bioproject}/{treatment}/{run}"
+#     output:
+#         directory("Pipeline/{strategy}/{layout}/{organism}/{bioproject}/{run}/data")    
+#     shell:
+#         """
+#         fasterq-dump {wildcards.run} \
+#             --split-files \
+#             --outdir {output} \
+#             --progress
+#         qzip {output}/*.fastq
+#         """
 
 DIR_MIRNA_SINGLE="Pipeline/miRNA-Seq/SINGLE/{organism}/{bioproject}/{run}"
 DIR_MIRNA_PAIRED="Pipeline/miRNA-Seq/PAIRED/{organism}/{bioproject}/{run}"
@@ -125,7 +139,7 @@ DIR_NCRNA_PAIRED="Pipeline/ncRNA-Seq/PAIRED/{organism}/{bioproject}/{run}"
 ########################### TRIMMING #######################################
 
 #================================miRNA-Seq PAIRED===================================
-rule trimgal_mirna:
+rule trimgal_mir_paired:
     input:
         f"{DIR_MIRNA_PAIRED}/data/{{run}}_1.fastq",
         f"{DIR_MIRNA_PAIRED}/data/{{run}}_2.fastq"  
@@ -139,7 +153,7 @@ rule trimgal_mirna:
         trim_galore --small_rna --paired --length 17 --fastqc --gzip -o {params.outdir} {input[0]} {input[1]}
         """
 #================================miRNA-Seq SINGLE=====================================
-rule trimgal_mirna_single:
+rule trimgal_mir_single:
     input:
         f"{DIR_MIRNA_SINGLE}/data/{{run}}_1.fastq"
     output:
@@ -395,6 +409,8 @@ rule align_mirna_paired:
         f"{DIR_MIRNA_PAIRED}/trimming/{{run}}_R1_val_1.fq.gz",
         f"{DIR_MIRNA_PAIRED}/trimming/{{run}}_R2_val_2.fq.gz"
     output:
+        collapsed=f"{DIR_MIRNA_PAIRED}/aligned/{{run}}_collapsed.fa",
+        arf=f"{DIR_MIRNA_PAIRED}/aligned/{{run}}.arf"
     params:
         outdir=f"{DIR_MIRNA_PAIRED}/aligned"
     shell:
@@ -411,31 +427,6 @@ rule align_mirna_paired:
 
 ####################################################################################################################################
 #================================miRNA-Seq PAIRED===================================
-rule trimgal_mirna:
-    input:
-        f"{DIR_MIRNA_PAIRED}/data/{{run}}_1.fastq",
-        f"{DIR_MIRNA_PAIRED}/data/{{run}}_2.fastq"  
-    output:
-        f"{DIR_MIRNA_PAIRED}/trimming/{{run}}_R1_val_1.fq.gz",
-        f"{DIR_MIRNA_PAIRED}/trimming/{{run}}_R2_val_2.fq.gz"
-    params:
-        outdir=f"{DIR_MIRNA_PAIRED}/trimming"
-    shell:
-        """
-        trim_galore --small_rna --paired --length 17 --fastqc --gzip -o {params.outdir} {input[0]} {input[1]}
-        """
-#================================miRNA-Seq SINGLE=====================================
-rule trimgal_mirna_single:
-    input:
-        f"{DIR_MIRNA_SINGLE}/data/{{run}}_1.fastq"
-    output:
-        f"{DIR_MIRNA_SINGLE}/trimming/{{run}}_trimmed.fq.gz"
-    params:
-        outdir=f"{DIR_MIRNA_SINGLE}/trimming"
-    shell:
-        """
-        trim_galore --small_rna --length 17 --fastqc --gzip -o {params.outdir} {input}
-        """
 #:::::::::::::::::::::::::::::::::::::: HISAT2   - RNA   :::::::::::::::::::::::::::::::::::::::::
 rule align_rna_paired:
     input:
