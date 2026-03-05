@@ -1,0 +1,2 @@
+WorkflowError in file "/home/johnnylov/repos/miRNA_BS/Snakefile", line 7:
+Workflow defines configfile config/samples_config.yaml but it is not present or accessible (full checked path: /home/johnnylov/repos/miRNA_BS/config/samples_config.yaml).

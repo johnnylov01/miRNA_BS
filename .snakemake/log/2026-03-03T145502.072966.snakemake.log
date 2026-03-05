@@ -1,0 +1,37 @@
+Assuming unrestricted shared filesystem usage.
+host: johnnylov01
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 6
+Rules claiming more threads will be scaled down.
+Job stats:
+job         count
+--------  -------
+seq_type        1
+total           1
+
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar  3 14:55:02 2026]
+localrule seq_type:
+    input: txt/microglia_exosome_all_by_prjna.txt, data/metadata_microglia.tsv
+    output: txt/seq_clasification.txt
+    jobid: 0
+    reason: Missing output files: txt/seq_clasification.txt
+    resources: tmpdir=/tmp
+Waiting at most 5 seconds for missing files:
+txt/seq_clasification.txt (missing locally)
+MissingOutputException in rule seq_type in file "/home/johnnylov/repos/miRNA_BS/Snakefile", line 85:
+Job 0 completed successfully, but some output files are missing. Missing files after 5 seconds. This might be due to filesystem latency. If that is the case, consider to increase the wait time with --latency-wait:
+txt/seq_clasification.txt (missing locally, parent dir contents: srrs_clean.txt, microglia_exosome_all_by_prjna.txt, prjna_run_lists, RNA-Seq.txt, microglia_exosome_control.txt, projects.txt, miRNA-Seq.txt, ncRNA-Seq.txt, sras.txt, metadata_microglia.tsv.txt, project_structure_done.txt)
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look below for error messages
+[Tue Mar  3 14:55:07 2026]
+Error in rule seq_type:
+    message: None
+    jobid: 0
+    input: txt/microglia_exosome_all_by_prjna.txt, data/metadata_microglia.tsv
+    output: txt/seq_clasification.txt
+Complete log(s): /home/johnnylov/repos/miRNA_BS/.snakemake/log/2026-03-03T145502.072966.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.

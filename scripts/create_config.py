@@ -16,17 +16,21 @@ for strategy_dir in base_dir.iterdir():
             for bioproject_dir in organism_dir.iterdir():
                 if not bioproject_dir.is_dir():
                     continue
-                for run_dir in bioproject_dir.iterdir():
-                    if not run_dir.is_dir():
+                for treat_dir in bioproject_dir.iterdir():
+                    if not treat_dir.is_dir():
                         continue
-                    config["samples"].append({
-                        "strategy":strategy_dir.name,
-                        "layout":fa_dir.name,
-                        "organism":organism_dir.name,
-                        "bioproject":bioproject_dir.name,
-                        "run":run_dir.name,
-                        "Path":str(run_dir)
-                    })
+                    for run_dir in treat_dir.iterdir():
+                        if not run_dir.is_dir():
+                            continue
+                        config["samples"].append({
+                            "strategy":strategy_dir.name,
+                            "treatment":treat_dir.name,
+                            "layout":fa_dir.name,
+                            "organism":organism_dir.name,
+                            "bioproject":bioproject_dir.name,
+                            "run":run_dir.name,
+                            "Path":str(run_dir)
+                        })
 Path("config").mkdir(exist_ok=True)
 
 with open("config/samples_config.yaml", "w") as f:

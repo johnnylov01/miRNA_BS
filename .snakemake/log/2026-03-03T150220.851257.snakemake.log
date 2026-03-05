@@ -1,0 +1,42 @@
+Assuming unrestricted shared filesystem usage.
+host: johnnylov01
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 6
+Rules claiming more threads will be scaled down.
+Job stats:
+job               count
+--------------  -------
+all                   1
+config_samples        1
+total                 2
+
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar  3 15:02:20 2026]
+localrule config_samples:
+    input: Pipeline
+    output: config/samples_config.yaml
+    jobid: 1
+    reason: Forced execution
+    resources: tmpdir=/tmp
+RuleException:
+CalledProcessError in file "/home/johnnylov/repos/miRNA_BS/Snakefile", line 101:
+Command 'set -euo pipefail;  /home/johnnylov/miniconda3/envs/RNA-Seq/bin/python3.12 /home/johnnylov/repos/miRNA_BS/.snakemake/scripts/tmp29g1y7n9.create_config.py' returned non-zero exit status 1.
+[Tue Mar  3 15:02:21 2026]
+Error in rule config_samples:
+    message: None
+    jobid: 1
+    input: Pipeline
+    output: config/samples_config.yaml
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look below for error messages
+[Tue Mar  3 15:02:21 2026]
+Error in rule config_samples:
+    message: None
+    jobid: 1
+    input: Pipeline
+    output: config/samples_config.yaml
+Complete log(s): /home/johnnylov/repos/miRNA_BS/.snakemake/log/2026-03-03T150220.851257.snakemake.log
+WorkflowError:
+At least one job did not complete successfully.
