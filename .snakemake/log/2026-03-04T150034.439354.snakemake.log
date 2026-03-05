@@ -1,0 +1,117 @@
+Assuming unrestricted shared filesystem usage.
+host: johnnylov01
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 10
+Rules claiming more threads will be scaled down.
+Job stats:
+job                   count
+------------------  -------
+all                       1
+obtain_mirnas_file       28
+total                    29
+
+Select jobs to execute...
+Execute 10 jobs...
+[Wed Mar  4 15:00:34 2026]
+localrule obtain_mirnas_file:
+    input: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556556
+    output: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556556/data
+    jobid: 20
+    reason: Updated input files: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556556
+    wildcards: path=Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556556
+    resources: tmpdir=/tmp
+[Wed Mar  4 15:00:34 2026]
+localrule obtain_mirnas_file:
+    input: Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/heatstroke/SRR21002169
+    output: Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/heatstroke/SRR21002169/data
+    jobid: 4
+    reason: Forced execution
+    wildcards: path=Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/heatstroke/SRR21002169
+    resources: tmpdir=/tmp
+[Wed Mar  4 15:00:34 2026]
+localrule obtain_mirnas_file:
+    input: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556564
+    output: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556564/data
+    jobid: 19
+    reason: Forced execution
+    wildcards: path=Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556564
+    resources: tmpdir=/tmp
+[Wed Mar  4 15:00:34 2026]
+localrule obtain_mirnas_file:
+    input: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556552
+    output: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556552/data
+    jobid: 18
+    reason: Forced execution
+    wildcards: path=Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556552
+    resources: tmpdir=/tmp
+[Wed Mar  4 15:00:34 2026]
+localrule obtain_mirnas_file:
+    input: Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/heatstroke/SRR21002168
+    output: Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/heatstroke/SRR21002168/data
+    jobid: 3
+    reason: Forced execution
+    wildcards: path=Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/heatstroke/SRR21002168
+    resources: tmpdir=/tmp
+[Wed Mar  4 15:00:34 2026]
+localrule obtain_mirnas_file:
+    input: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562
+    output: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562/data
+    jobid: 17
+    reason: Forced execution
+    wildcards: path=Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562
+    resources: tmpdir=/tmp
+[Wed Mar  4 15:00:34 2026]
+localrule obtain_mirnas_file:
+    input: Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/Control/SRR21002171
+    output: Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/Control/SRR21002171/data
+    jobid: 2
+    reason: Forced execution
+    wildcards: path=Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/Control/SRR21002171
+    resources: tmpdir=/tmp
+[Wed Mar  4 15:00:34 2026]
+localrule obtain_mirnas_file:
+    input: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556545
+    output: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556545/data
+    jobid: 25
+    reason: Forced execution
+    wildcards: path=Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556545
+    resources: tmpdir=/tmp
+[Wed Mar  4 15:00:34 2026]
+localrule obtain_mirnas_file:
+    input: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/Control/SRR25556566
+    output: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/Control/SRR25556566/data
+    jobid: 7
+    reason: Updated input files: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/Control/SRR25556566
+    wildcards: path=Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/Control/SRR25556566
+    resources: tmpdir=/tmp
+[Wed Mar  4 15:00:34 2026]
+localrule obtain_mirnas_file:
+    input: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556558
+    output: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556558/data
+    jobid: 22
+    reason: Updated input files: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556558
+    wildcards: path=Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556558
+    resources: tmpdir=/tmp
+Select jobs to execute...
+RuleException:
+CalledProcessError in file "/home/johnnylov/repos/miRNA_BS/Snakefile", line 110:
+Command 'set -euo pipefail;  
+        run=$(basename Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562)
+        fasterq-dump $run             --split-files             --outdir Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562/data             --progress
+        gzip Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562/data/*.fastq' returned non-zero exit status 3.
+[Wed Mar  4 15:11:44 2026]
+Error in rule obtain_mirnas_file:
+    message: None
+    jobid: 17
+    input: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562
+    output: Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562/data
+    shell:
+        
+        run=$(basename Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562)
+        fasterq-dump $run             --split-files             --outdir Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562/data             --progress
+        gzip Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562/data/*.fastq
+        
+        (command exited with non-zero exit code)
+Removing output files of failed job obtain_mirnas_file since they might be corrupted:
+Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562/data

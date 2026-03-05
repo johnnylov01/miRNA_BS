@@ -1,0 +1,17 @@
+Assuming unrestricted shared filesystem usage.
+host: johnnylov01
+Building DAG of jobs...
+IncompleteFilesException:
+The files below seem to be incomplete. If you are sure that certain files are not incomplete, mark them as complete with
+
+    snakemake --cleanup-metadata <filenames>
+
+To re-generate the files rerun your command with the --rerun-incomplete flag.
+Incomplete files:
+Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/Control/SRR21002171/data
+Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/heatstroke/SRR21002168/data
+Pipeline/miRNA-Seq/SINGLE/Mus-musculus/PRJNA868206/heatstroke/SRR21002169/data
+Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556562/data
+Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556552/data
+Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/LPS/SRR25556564/data
+Pipeline/miRNA-Seq/PAIRED/Mus-musculus/PRJNA1003105/TGFB/SRR25556545/data

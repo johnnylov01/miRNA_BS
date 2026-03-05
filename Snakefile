@@ -12,10 +12,10 @@ RNA_SAMPLES = [s for s in SAMPLES if s["strategy"] == "RNA-Seq"]
 MIRNA_SAMPLES = [s for s in SAMPLES if s["strategy"] == "miRNA-Seq"]
 NCRNA_SAMPLES = [s for s in SAMPLES if s["strategy"] == "ncRNA-Seq"]
 
-
 rule all:
     input:
-        "config/samples_config.yaml",
+        expand("{path}/data", path=[s["Path"] for s in MIRNA_SAMPLES])
+        # "config/samples_config.yaml",
         # "Pipeline/Projects/SINGLE/{organism}/{bioproject}/{run}/raw_data/{run}_1.fastq.gz"
         # expand(
         #     "Pipeline/Projects/{layout}/{organism}/{bioproject}/{run}/raw_data/{run}_2.fastq.gz",
@@ -103,12 +103,13 @@ rule config_samples:
 
 rule obtain_mirnas_file:
     input:
-        "Pipeline/miRNA-Seq/{layout}/{organism}/{bioproject}/{treatment}/{run}"
+        "{path}"
     output:
-        directory("Pipeline/miRNA-Seq/{layout}/{organism}/{bioproject}/{treatment}/{run}/data")   
+        directory("{path}/data")   
     shell:
         """
-        fasterq-dump {wildcards.run} \
+        run=$(basename {wildcards.path})
+        fasterq-dump $run \
             --split-files \
             --outdir {output} \
             --progress
